@@ -1,5 +1,9 @@
 /** Canonical storage locations used across listing forms and inventory. */
-export const STORAGE_LOCATIONS = ["진천사업소", "충주사업소"] as const;
+export const STORAGE_LOCATIONS = [
+  "진천사업소",
+  "충주사업소",
+  "북충주사업소",
+] as const;
 
 export type StorageLocation = (typeof STORAGE_LOCATIONS)[number];
 
@@ -26,6 +30,10 @@ export function canonicalizeStorageLocation(
 
   if (cleaned === "진천사업소" || cleaned.includes("진천")) {
     return "진천사업소";
+  }
+  // "북충주" contains "충주" — must match first.
+  if (cleaned.includes("북충주")) {
+    return "북충주사업소";
   }
   if (cleaned === "충주사업소" || cleaned.includes("충주")) {
     return "충주사업소";

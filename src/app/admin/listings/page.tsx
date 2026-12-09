@@ -135,8 +135,16 @@ function storageWhere(value?: string): Prisma.ListingWhereInput {
   if (canonical === "진천사업소") {
     return { storageLocation: { contains: "진천" } };
   }
+  if (canonical === "북충주사업소") {
+    return { storageLocation: { contains: "북충주" } };
+  }
   if (canonical === "충주사업소") {
-    return { storageLocation: { contains: "충주" } };
+    return {
+      AND: [
+        { storageLocation: { contains: "충주" } },
+        { NOT: { storageLocation: { contains: "북충주" } } },
+      ],
+    };
   }
   return { storageLocation: canonical };
 }
