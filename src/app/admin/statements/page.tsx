@@ -259,10 +259,21 @@ export default async function AdminStatementsPage({ searchParams }: Props) {
                         {s.issueDate}
                       </td>
                       <td className={adminTdCompactClass}>
-                        <span className="block truncate font-medium text-neutral-800">
-                          {s.vehicleLabel}
-                          {multi ? ` 외 ${itemCount - 1}건` : ""}
-                        </span>
+                        {s.listingId ? (
+                          <Link
+                            href={`/listings/${s.listingId}`}
+                            target="_blank"
+                            className="block truncate font-medium text-neutral-800 hover:text-sky-700 hover:underline"
+                          >
+                            {s.vehicleLabel}
+                            {multi ? ` 외 ${itemCount - 1}건` : ""}
+                          </Link>
+                        ) : (
+                          <span className="block truncate font-medium text-neutral-800">
+                            {s.vehicleLabel}
+                            {multi ? ` 외 ${itemCount - 1}건` : ""}
+                          </span>
+                        )}
                         <span className="mt-0.5 block truncate text-[12px] font-normal text-neutral-500">
                           {s.serialNumber === "EXTRA" ? "별도 항목" : s.serialNumber}
                           {multi ? ` · 총 ${itemCount}건` : ""}
